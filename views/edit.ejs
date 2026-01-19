@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="border-b py-3 px-2 border-neutral-400">
+      <div
+        class="flex justify-between items-center max-w-5xl mx-auto font-semibold">
+        <a href="/" class="">User Management</a>
+        <a href="/addUser" class="hover:text-blue-600 text-sm">Add User</a>
+      </div>
+    </div>
+
+    <div class="mt-44 max-w-sm mx-auto">
+      <h1 class="text-2xl font-bold">Edit your details:</h1>
+      <p class="text-neutral-600">
+        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Libero,
+        aliquam?
+      </p>
+      <form action="/update-user" method="post" class="">
+        <input type="hidden" name="userIndex" value="<%=userIndex%>" />
+        <input
+          type="text"
+          name="name"
+          id=""
+          value="<%=user.name%>"
+          placeholder="Enter your name"
+          class="border w-full p-3 focus:outline-0 focus:border-blue-600 border-neutral-400 mt-5 mb-3" />
+        <input
+          type="text"
+          required
+          name="email"
+          required
+          id=""
+          value="<%=user.email%>"
+          placeholder="Enter your email"
+          class="border w-full p-3 focus:outline-0 focus:border-blue-600 border-neutral-400 mb-3" />
+        <input
+          type="text"
+          name="img"
+          required
+          id=""
+          value="<%=user.img%>"
+          placeholder="Enter photo URL"
+          class="border w-full p-3 focus:outline-0 focus:border-blue-600 border-neutral-400 mb-3" />
+        <input
+          type="submit"
+          value="Update User"
+          class="text-white bg-black py-3 px-5" />
+      </form>
+
+      <div
+        class="<%=(typeof error !== 'undefined') ? '' : 'hidden' %> bg-red-200 text-red-500 px-6 py-4 border border-red-300 mt-10">
+        Email already exists!
+      </div>
+    </div>
+  </body>
+</html>
